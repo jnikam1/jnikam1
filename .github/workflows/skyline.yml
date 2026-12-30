@@ -1,0 +1,51 @@
+name: Bay Area skyline
+on:
+  schedule:
+    - cron: '23 10 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [skyline.py, .github/workflows/skyline.yml]
+permissions:
+  contents: write
+concurrency:
+  group: profile-skyline
+  cancel-in-progress: false
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Render public contributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api graphql -F login="$GITHUB_REPOSITORY_OWNER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar { weeks { contributionDays { date contributionCount } } }
+                }
+              }
+            }' | python3 skyline.py > "$RUNNER_TEMP/skyline.svg"
+      - name: Publish only skyline.svg on the skyline branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/skyline
+          existing=$(git ls-remote --heads origin "$ref")
+          if [ -n "$existing" ]; then
+            git fetch --depth=1 origin "$ref"
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan skyline
+          fi
+          cp "$RUNNER_TEMP/skyline.svg" skyline.svg
+          git add -- skyline.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh Bay Area skyline'
+          git push origin "HEAD:$ref"
