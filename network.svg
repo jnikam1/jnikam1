@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+  <title id="title">Jayesh Nikam · Networks and distributed systems</title>
+  <desc id="desc">Pulses travel along circuit traces through a stack of three network layers marked JN.</desc>
+  <style>
+    svg {
+      --bg:#ebf3fb; --name:#102447; --sub:#335478; --accent:#086d69;
+      --grid:#608ab3; --faint:.27; --ambient:#92ceff;
+      --node:#266bb6; --trace:#4181bc; --send:#0066e0; --return:#008572;
+      --key:#ff7334
+    }
+    @media (prefers-color-scheme:dark) {
+      svg {
+        --bg:#091325; --name:#f4f8ff; --sub:#bfd3e8; --accent:#62eed4;
+        --grid:#6393c0; --faint:.22; --ambient:#145493;
+        --node:#8bbffa; --trace:#539ed0; --send:#67baff; --return:#53f9d5;
+        --key:#ffb665
+      }
+    }
+    .plane { fill:url(#face); stroke:#78caff; stroke-width:1.6 }
+    .outer { fill:none; stroke:#2e85dc; stroke-width:2 }
+    .route { fill:none; stroke:var(--trace); stroke-width:1.6; opacity:.66 }
+    .packet { fill:none; stroke:var(--send); stroke-linecap:round; stroke-width:5; stroke-dasharray:14 286; stroke-dashoffset:-78 }
+    .back { stroke:var(--return); stroke-dashoffset:-156 }
+    .orange { stroke:var(--key); stroke-dashoffset:-26 }
+    .outline { stroke:var(--node); stroke-width:2; fill:var(--bg) }
+    .cursor { fill:var(--accent) }
+    @media (prefers-reduced-motion:no-preference) {
+      .packet { animation:flow 3.8s linear infinite }
+      .back { animation-duration:4.8s; animation-delay:-1.5s }
+      .orange { animation-duration:3.2s; animation-delay:-1.3s }
+      .offset { animation-delay:-2.1s }
+      .cursor { animation:blink 2.6s ease-in-out infinite }
+      .halo { animation:glow 3s ease-in-out infinite alternate }
+      .top { animation:lift 5s ease-in-out infinite }
+    }
+    @keyframes flow { from {stroke-dashoffset:-78} to {stroke-dashoffset:-378} }
+    @keyframes blink { 0%,25%,80%,100% {opacity:1} 50% {opacity:.18} }
+    @keyframes glow { from {opacity:.36} to {opacity:.95} }
+    @keyframes lift { 50% {transform:translateY(-6px)} }
+  </style>
+  <defs>
+    <pattern id="mesh" width="90" height="48" patternUnits="userSpaceOnUse" x="9" y="7">
+      <path d="M0 0 90 48M0 48 90 0" stroke="var(--grid)" fill="none" stroke-width=".8"/>
+      <circle cx="45" cy="24" r="1.9" fill="var(--grid)"/>
+    </pattern>
+    <linearGradient id="fade"><stop offset=".36" stop-color="var(--bg)"/><stop offset=".67" stop-color="var(--bg)" stop-opacity="0"/></linearGradient>
+    <radialGradient id="wash">
+      <stop stop-color="var(--ambient)" stop-opacity=".85"/><stop offset="1" stop-color="var(--ambient)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="side">
+      <stop stop-color="#154b90"/><stop offset=".08" stop-color="#286dbc"/><stop offset=".43" stop-color="#174891"/>
+      <stop offset=".5" stop-color="#2165b9"/><stop offset=".55" stop-color="#143979"/><stop offset=".94" stop-color="#0e2857"/><stop offset="1" stop-color="#216ec5"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".15" x2=".85" y1="0" y2="1">
+      <stop stop-color="#448eef"/><stop offset=".52" stop-color="#154494"/><stop offset="1" stop-color="#0b234b"/>
+    </linearGradient>
+    <linearGradient id="lid" x1=".1" x2=".95" y1=".8" y2=".2">
+      <stop stop-color="#34d7ca"/><stop offset=".4" stop-color="#119fae"/><stop offset="1" stop-color="#154695"/>
+    </linearGradient>
+    <linearGradient id="trim"><stop stop-color="#b8fff0"/><stop offset=".4" stop-color="#5dffe6"/><stop offset="1" stop-color="#6ccaff"/></linearGradient>
+    <radialGradient id="beam"><stop stop-color="#5cfcf8"/><stop offset=".5" stop-color="#039ed8" stop-opacity=".6"/><stop offset="1" stop-color="#1074e5" stop-opacity="0"/></radialGradient>
+    <path id="surface" d="M-129 -9 -17 -69 Q0 -78 17 -69L129 -9Q146 0 129 9L17 69Q0 78 -17 69L-129 9Q-146 0 -129 -9Z"/>
+    <path id="wall" d="M-137.5 0v20q0 4.5 8.5 9l112 60q17 9 34 0l112-60q8.5-4.5 8.5-9V0L0 69Z"/>
+    <g id="unit">
+      <use xlink:href="#wall" fill="url(#side)" stroke="#1965b8" stroke-width="1.5"/>
+      <path d="M-135 21 -17 84q17 9 34 0L135 21" stroke="#79c7ff" fill="none" opacity=".47"/>
+      <use xlink:href="#surface" class="plane"/>
+      <use xlink:href="#surface" transform="scale(.87)" fill="none" stroke="#87c6fd" stroke-width="1" opacity=".6"/>
+      <g transform="matrix(1 .536 0 1 -116 26)" fill="#071b42">
+        <rect width="33" height="7" rx="2"/>
+        <path d="M5 3.5H10M15 3.5H20M25 3.5H28" stroke="#66ffdb" stroke-width="3" class="halo"/>
+        <path d="M48 0v7M54 0v7M60 0v7M66 0v7M72 0v7" stroke="#092958" stroke-width="3"/>
+      </g>
+      <g transform="matrix(1 -.536 0 1 31 67)">
+        <path d="M0 0v7M6 0v7M12 0v7M18 0v7M24 0v7M30 0v7M36 0v7" stroke="#0a2044" stroke-width="3.5"/>
+        <path d="M55 3h8m5 0h8" stroke="#ffbd70" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="port">
+      <ellipse rx="10" ry="5.6" class="outline"/>
+      <ellipse rx="4.3" ry="2.5" fill="var(--node)"/>
+    </g>
+    <path id="a" d="M585 79l104 55h46l96 52"/>
+    <path id="b" d="M770 -12l-54 29q-10 5 0 10l135 72"/>
+    <path id="c" d="M894 105l172-92h73l60-32"/>
+    <path id="d" d="M1019 147l96-51h39l72-39"/>
+    <path id="e" d="M574 362l106-57h51l98-53"/>
+    <path id="f" d="M867 275l-104 56h-32l-64 34"/>
+    <path id="g" d="M1031 223l100 53h39l56 30"/>
+    <path id="h" d="M981 277l159 85"/>
+    <path id="i" d="M1210 151l-60 32h-49l-62 33"/>
+    <path id="j" d="M793 213l-59-31h-36l-43-23"/>
+    <clipPath id="bounds"><rect width="1200" height="350" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="1200" height="350" fill="var(--bg)"/>
+    <ellipse cx="928" cy="185" rx="426" ry="340" fill="url(#wash)"/>
+    <rect width="1200" height="350" fill="url(#mesh)" opacity="var(--faint)"/>
+    <rect width="1200" height="350" fill="url(#fade)"/>
+    <!-- The traces are shared between the stationary lines and their moving dashes. -->
+    <g class="route">
+      <use xlink:href="#a"/><use xlink:href="#b"/><use xlink:href="#c"/><use xlink:href="#d"/><use xlink:href="#e"/>
+      <use xlink:href="#f"/><use xlink:href="#g"/><use xlink:href="#h"/><use xlink:href="#i"/><use xlink:href="#j"/>
+      <path d="M821 119 673 40h-67M830 243l-99 53h-73l-116 62M985 124l162-87h72M1180 327l-139-74m42-38 51 27h110M632 306l65-35h18l112-60"/>
+    </g>
+    <g>
+      <use xlink:href="#a" class="packet"/><use xlink:href="#b" class="packet orange"/>
+      <use xlink:href="#c" class="packet back"/><use xlink:href="#d" class="packet offset"/>
+      <use xlink:href="#e" class="packet back offset"/><use xlink:href="#f" class="packet"/>
+      <use xlink:href="#g" class="packet back"/><use xlink:href="#h" class="packet orange offset"/>
+      <use xlink:href="#i" class="packet"/><use xlink:href="#j" class="packet back"/>
+    </g>
+    <use xlink:href="#port" x="585" y="79"/><use xlink:href="#port" x="655" y="159"/>
+    <use xlink:href="#port" x="632" y="306"/><use xlink:href="#port" x="1115" y="96"/>
+    <use xlink:href="#port" x="1131" y="276"/><use xlink:href="#port" x="680" y="305"/>
+    <use xlink:href="#port" x="1134" y="242"/><use xlink:href="#port" x="606" y="40"/>
+    <g transform="translate(922 104)">
+      <ellipse cx="0" cy="146" rx="212" ry="91" fill="url(#beam)" opacity=".5"/>
+      <use xlink:href="#surface" transform="translate(0 142) scale(1.23)" class="outer" opacity=".58"/>
+      <use xlink:href="#surface" transform="translate(0 142) scale(1.12)" fill="#091f55" opacity=".36"/>
+      <use xlink:href="#unit" y="108"/>
+      <ellipse cy="104" rx="152" ry="80" fill="url(#beam)" class="halo"/>
+      <use xlink:href="#unit" y="54"/>
+      <ellipse cy="53" rx="152" ry="80" fill="url(#beam)" class="halo"/>
+      <g class="top">
+        <use xlink:href="#unit"/>
+        <use xlink:href="#surface" fill="url(#lid)" stroke="url(#trim)" stroke-width="3"/>
+        <use xlink:href="#surface" transform="scale(.88)" fill="none" stroke="#a8fbf4" stroke-width="1.3" opacity=".65"/>
+        <g transform="matrix(.96 -.51 .96 .51 0 0)" fill="none" stroke="#ecffff" stroke-width="8" stroke-linejoin="round">
+          <path d="M-36 -21H-14V8c0 18-27 18-27 2M4 22v-43l33 42v-43"/>
+        </g>
+        <g fill="#ccfff7"><circle cx="-96" r="3"/><circle cx="96" r="3"/><circle cy="-51" r="3"/><circle cy="51" r="3"/></g>
+      </g>
+    </g>
+    <g transform="translate(63 0)">
+      <path d="M3 75l13 11L3 97" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect class="cursor" x="23" y="95" width="18" height="4" rx="1"/>
+      <text x="59" y="95" font-family="ui-monospace,Consolas,monospace" font-size="30" font-weight="600" fill="var(--accent)">jnikam1</text>
+      <text x="-3" y="204" font-family="system-ui,Arial,sans-serif" font-size="87" font-weight="700" letter-spacing="-4.4" fill="var(--name)">Jayesh Nikam</text>
+      <text x="2" y="270" font-family="system-ui,Arial,sans-serif" font-size="35" letter-spacing="-.85" font-weight="500" fill="var(--sub)">Networks &amp; distributed systems</text>
+    </g>
+  </g>
+</svg>

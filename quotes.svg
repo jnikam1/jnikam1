@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 216" width="800" height="216" role="img" aria-labelledby="title desc">
+  <title id="title">Court Edge · When the older quote arrives last</title>
+  <desc id="desc">The 12:10 quote of 26 cents arrives first. A delayed 12:00 quote of 86 cents is rejected. The screen keeps 26 cents.</desc>
+  <style>
+    svg { --paper:#f3f7fb; --ink:#122b46; --dim:#486278; --good:#007866; --late:#b34c10; --rule:#c4d3df }
+    @media (prefers-color-scheme:dark) {
+      svg { --paper:#0d1b2c; --ink:#ecf7ff; --dim:#a8bed1; --good:#57e4c2; --late:#ffab75; --rule:#36506b }
+    }
+    text { font: 25px ui-monospace,Consolas,monospace; fill:var(--ink) }
+    .label { font: 600 20px system-ui,sans-serif; letter-spacing:1.5px; fill:var(--dim) }
+    .rail { stroke:currentColor; stroke-width:2; opacity:.38 }
+    .pulse { stroke:currentColor; stroke-width:6; stroke-linecap:round; stroke-dasharray:7 130; stroke-dashoffset:-93 }
+    .result { font-weight:bold; fill:currentColor }
+    @media (prefers-reduced-motion:no-preference) {
+      .first { animation: first 6s linear infinite }
+      .last { animation: last 6s linear infinite }
+      .ok path { animation: accept 6s ease-out infinite }
+      .stop path { animation: reject 6s ease-out infinite }
+    }
+    @keyframes first { 0%,8% {stroke-dashoffset:10} 32%,100% {stroke-dashoffset:-105} }
+    @keyframes last { 0%,41% {stroke-dashoffset:10} 65%,100% {stroke-dashoffset:-105} }
+    @keyframes accept { 0%,23%,100% {opacity:.24} 32%,92% {opacity:1} }
+    @keyframes reject { 0%,56%,100% {opacity:.24} 65%,92% {opacity:1} }
+  </style>
+  <rect width="800" height="216" rx="18" fill="var(--paper)"/>
+  <g class="legend">
+    <text class="label" x="28" y="39">QUOTED AT</text>
+    <text class="label" x="235" y="39">ARRIVAL ORDER</text>
+    <text class="label" x="625" y="39">DISPLAY</text>
+  </g>
+  <path stroke="var(--rule)" d="M28 55H772M579 72V194"/>
+  <g color="var(--good)" transform="translate(0 99)">
+    <text x="28" y="7">12:10</text><text x="136" y="7" font-weight="bold">26¢</text>
+    <text x="235" y="7">1st</text>
+    <path class="rail" d="M304 0H414"/><path class="pulse first" pathLength="100" d="M304 0H414"/>
+    <g class="ok"><path stroke="currentColor" fill="none" stroke-width="4" d="m430 -1 7 7 13 -15"/><text class="result" x="463" y="7">Keep</text></g>
+  </g>
+  <g color="var(--late)" transform="translate(0 165)">
+    <text x="28" y="7">12:00</text><text x="136" y="7">86¢</text>
+    <text x="235" y="7">2nd</text>
+    <path class="rail" d="M304 0H414"/><path class="pulse last" pathLength="100" d="M304 0H414"/>
+    <g class="stop"><path stroke="currentColor" stroke-width="4" d="M432 -8l16 16m0 -16-16 16"/><text class="result" x="463" y="7">Ignore</text></g>
+  </g>
+  <text x="671" y="142" text-anchor="middle" style="font:700 62px system-ui,sans-serif;fill:var(--good)">26¢</text>
+  <text x="671" y="175" text-anchor="middle" style="font-size:22px;fill:var(--dim)">12:10</text>
+</svg>
